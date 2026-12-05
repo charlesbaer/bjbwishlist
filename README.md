@@ -1,7 +1,16 @@
-# BJB Holiday Wish List
+# Holiday Wish Lists
 
 A static page on GitHub Pages. Purchases are saved in a Google Sheet through a small
 Apps Script web app. It costs $0 to run.
+
+Two lists share one engine, one Apps Script deployment and one Google Sheet:
+
+| List | Page | Settings and gifts | Sheet tab |
+|---|---|---|---|
+| BJB's Wish List | `/` | `index.html` | Purchases |
+| SMB's Wish List | `/smb/` | `smb/index.html` | SMB Purchases |
+
+The shared logic (loading, marking, undo, artwork) is in `assets/wishlist.js`.
 
 ```
 Browser ──GET (every 30s)──▶ Apps Script web app ──▶ Google Sheet "Purchases" tab
@@ -34,9 +43,9 @@ Browser ──GET (every 30s)──▶ Apps Script web app ──▶ Google Shee
 > If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → Version: New version**.
 > That keeps the same URL. A *new deployment* gets a new URL.
 
-## 2. Point the page at it
+## 2. Point the pages at it
 
-In [`index.html`](index.html), set:
+In [`assets/wishlist.js`](assets/wishlist.js), set:
 
 ```js
 const API_URL = 'https://script.google.com/macros/s/XXXX/exec';
@@ -47,20 +56,29 @@ const API_URL = 'https://script.google.com/macros/s/XXXX/exec';
 This repo is public, so Pages is free.
 
 1. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-2. Merge to `main`. The workflow `.github/workflows/pages.yml` publishes only
-   `index.html`. You can also run it by hand from the **Actions** tab.
-3. The site appears at `https://charlesbaer.github.io/bjbwishlist/`.
+2. Merge to `main`. The workflow `.github/workflows/pages.yml` publishes the pages
+   and `assets/`, but not the Apps Script source. You can also run it by hand from the **Actions** tab.
+3. The lists appear at `https://charlesbaer.github.io/bjbwishlist/` and `…/bjbwishlist/smb/`.
 
 ## Adding or changing gifts
 
-Edit the `ITEMS` list in `index.html` and nothing else. Merge to `main` and the site
-updates within a minute. The script never needs redeploying for list changes.
+Edit the `items` list in that list's page (`index.html` or `smb/index.html`) and nothing
+else. Merge to `main` and the site updates within a minute. The script never needs
+redeploying for gift changes.
 
-- Each `id` must be unique and use lowercase letters, digits and dashes.
+- Each `id` must be unique within its list and use lowercase letters, digits and dashes.
 - Don't rename an `id` after someone has marked that item purchased. The purchase is
   stored under the id, so renaming it would make the gift look unbought.
-- `art` picks one of the drawings in `ART`: `airpods`, `hoody`, `camera`, `blanket`, `insoles`,
-  `pants` or `hoodie2`.
+- `art` picks a drawing from `ART` in `assets/wishlist.js`, for example `gift`, `ornament`,
+  `airpods`, `hoody`, `camera`, `blanket`, `insoles`, `pants` or `hoodie2`. Without one, the
+  card shows a wrapped present.
+
+## Adding another list
+
+1. Copy `smb/` to a new folder and change `list`, the title and the theme.
+2. Add the list and its Sheet tab name to `LISTS` in `apps-script/Code.gs`, then redeploy
+   the script: Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.
+3. Add the folder to the `paths` and `cp` lines in `.github/workflows/pages.yml`.
 
 ## Shutting it down in January
 
