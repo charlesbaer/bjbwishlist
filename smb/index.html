@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMB's Wish List</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a letter to Santa — giddy, cozy, sparkly.
+   IDEA: a snowy blue Christmas night; every gift is a wrapped present with a ribbon and bow.
+   COLOUR and TYPE: midnight and royal blues, ice, silver, a touch of gold; Mountains of Christmas + Nunito. */
+:root{color-scheme:light dark;
+ --night:#071a3e;--night2:#0f3277;--royal:#1f5fc9;--sky:#4b8bf0;--ice:#dcebff;--frost:#f3f8ff;--silver:#c9d6ee;--gold:#e6b84a;--berry:#d33a4a;
+ --card:light-dark(#ffffff,#0f2552);--ink:light-dark(#0b2350,#eaf2ff);--muted:light-dark(#4d6390,#a9bfe6);
+ --line:light-dark(#d5e3fa,#24447f);--ground:light-dark(#f3f8ff,#0a1f47);--artbg:light-dark(#eaf3ff,#14305f);--done:light-dark(#e6f0ff,#16356b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(1200px 600px at 50% -10%,#1d4fa3 0%,transparent 60%),linear-gradient(180deg,var(--night) 0%,var(--night2) 55%,#163f8f 100%);background-attachment:fixed;min-height:100vh}
+/* falling snow */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
+/* lights */
+.lights{position:relative;z-index:2;height:54px;width:100%;display:block}
+.lights .bulb{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.hero{position:relative;z-index:1;text-align:center;color:#fff;padding:12px 16px 0}
+.hero .in{max-width:900px;margin:0 auto;padding:clamp(8px,3vw,28px) 0 0}
+.tag{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:999px;backdrop-filter:blur(4px)}
+.tag b{color:var(--gold)}
+h1{font-family:"Mountains of Christmas",Nunito,serif;font-weight:700;font-size:clamp(52px,11vw,112px);line-height:1;margin:18px 0 10px;
+ color:#fff;text-shadow:0 0 18px rgba(140,190,255,.85),0 0 42px rgba(75,139,240,.6),0 4px 0 #0b2a66}
+.lede{max-width:560px;margin:0 auto;font-size:18px;color:var(--ice)}
+.count{display:inline-flex;align-items:center;gap:12px;margin-top:22px;background:linear-gradient(180deg,#fff,#e4efff);color:var(--night);border-radius:16px;padding:10px 18px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.count b{font:900 34px/1 Nunito,sans-serif;color:var(--royal)}
+.count span{font-weight:800;font-size:15px;text-align:left;line-height:1.2}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:15px;color:var(--ice)}
+.stats b{font:900 22px/1.1 Nunito,sans-serif;display:block;color:#fff}
+.village{display:block;width:calc(100% + 32px);margin-left:-16px;height:clamp(90px,14vw,170px);margin-top:18px}
+.bar{position:relative;z-index:1;background:var(--ground);max-width:none;margin:0;padding:14px max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.toggle input{width:20px;height:20px;accent-color:var(--royal)}
+.note{font-size:14px;color:var(--muted)}
+main.wrap{position:relative;z-index:1;background:var(--ground);padding-bottom:40px}
+.grid{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
+/* each gift is a wrapped present */
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px -20px rgba(7,26,62,.55);transition:transform .2s}
+.card:hover{transform:translateY(-3px) rotate(-.3deg)}
+.art{position:relative;aspect-ratio:16/10;display:grid;place-items:center;
+ background:radial-gradient(circle at 20% 25%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.7) 0 2px,transparent 3px),var(--artbg);background-size:90px 90px,70px 70px,110px 110px,auto}
+.art::before{content:"";position:absolute;top:0;bottom:0;right:44px;width:18px;background:linear-gradient(90deg,#1f5fc9,#4b8bf0 50%,#1f5fc9)}
+.art::after{content:"";position:absolute;top:2px;right:13px;width:76px;height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 50'%3E%3Cpath d='M40 22C30 2 6 2 10 16c3 10 20 10 30 6zM40 22C50 2 74 2 70 16c-3 10-20 10-30 6z' fill='%234b8bf0' stroke='%231f5fc9' stroke-width='2'/%3E%3Cpath d='M38 24l-12 24 8-3 4 5 4-24zM42 24l12 24-8-3-4 5-4-24z' fill='%232f6fd6'/%3E%3Ccircle cx='40' cy='22' r='7' fill='%231f5fc9'/%3E%3C/svg%3E") center/contain no-repeat}
+.art svg{position:relative;width:66%;height:78%}
+.store{position:absolute;top:12px;left:12px;z-index:1;background:var(--card);color:var(--ink);font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid var(--line)}
+.size{position:absolute;top:48px;left:12px;z-index:1;background:var(--night);color:#fff;font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px}
+.stamp{position:absolute;inset:auto auto 14px 14px;z-index:1;transform:rotate(-7deg);border:3px solid var(--royal);color:var(--royal);background:var(--card);font:900 16px/1 Nunito,sans-serif;padding:8px 12px;border-radius:10px;letter-spacing:.06em}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{font:900 21px/1.15 Nunito,sans-serif;margin:0;text-wrap:balance}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price{font:900 20px Nunito,sans-serif;color:var(--royal);white-space:nowrap;flex-shrink:0}
+.price s{font-weight:400;font-size:14px;color:var(--muted);margin-left:6px}
+.desc{margin:0;color:var(--muted);font-size:15px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.sw{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px 6px 6px;font:600 14px Nunito,sans-serif;cursor:pointer;min-height:36px}
+.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.sw[aria-pressed=true]{border-color:var(--royal);box-shadow:0 0 0 1px var(--royal)}
+.hint{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;font:800 15px Nunito,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--royal);background:none;color:var(--ink);padding:0 14px;white-space:nowrap}
+.btn.primary{background:linear-gradient(180deg,#4b8bf0,#1f5fc9);border-color:#1f5fc9;color:#fff;box-shadow:0 6px 16px -8px #1f5fc9}
+.btn:focus-visible,.sw:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.bought{background:var(--done);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--royal);font:800 14px Nunito,sans-serif;cursor:pointer;text-decoration:underline;min-height:36px}
+.empty{grid-column:1/-1;text-align:center;background:var(--card);border:2px dashed var(--sky);border-radius:24px;padding:40px 20px;color:var(--ink)}
+.empty svg{width:120px;height:120px}
+.empty h2{font-family:"Mountains of Christmas",serif;font-size:clamp(30px,5vw,42px);margin:8px 0 6px;color:light-dark(#1f5fc9,#9cc3ff)}
+.empty p{margin:0 auto;max-width:440px;color:var(--muted)}
+dialog{border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6);border-top:10px solid var(--royal)}
+dialog::backdrop{background:rgba(5,16,40,.6)}
+form{padding:24px;display:grid;gap:14px}
+form h3{font:900 22px/1.2 Nunito,sans-serif;margin:0}
+label{display:grid;gap:6px;font-weight:800;font-size:14px}
+input[type=date],input[type=email]{font:16px Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--artbg);color:var(--ink);min-height:46px}
+.err{color:var(--berry);font-size:14px;margin:0;min-height:1em}
+footer{position:relative;z-index:1;text-align:center;font-size:14px;color:var(--muted);padding:0 16px 40px;background:var(--ground)}
+@media(prefers-reduced-motion:reduce){.snow,.lights .bulb{animation:none}.snow{display:none}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<svg class="lights" id="lights" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<header class="hero">
+ <div class="in">
+  <span class="tag"><b>✦</b> Christmas 2026 <b>✦</b></span>
+  <h1>SMB’s Wish List</h1>
+  <p class="lede">Dear Santa (and all of Santa’s helpers), here’s what I’m hoping to find under the tree this year!</p>
+  <div class="count" id="count" hidden><b id="days"></b><span id="daysLabel"></span></div>
+  <div class="stats" id="stats"></div>
+ </div>
+ <svg class="village" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+  <g fill="#0b2a66">
+   <path d="M90 120l26-50 26 50zM100 96l16-34 16 34z"/><path d="M160 128l20-40 20 40zM168 108l12-26 12 26z"/><path d="M20 126l18-38 18 38zM27 106l11-24 11 24z"/><path d="M430 122l22-46 22 46zM438 98l14-30 14 30z"/><path d="M700 124l20-42 20 42zM708 102l12-26 12 26z"/>
+   <path d="M1020 118l28-56 28 56zM1030 92l18-38 18 38z"/><path d="M1100 128l20-42 20 42zM1108 106l12-26 12 26z"/><path d="M1160 124l18-38 18 38zM1167 104l11-24 11 24z"/><path d="M950 126l16-34 16 34zM956 108l10-22 10 22z"/>
+  </g>
+  <g fill="#0d3378"><rect x="300" y="92" width="70" height="48"/><path d="M292 96l43-34 43 34z"/><rect x="820" y="98" width="80" height="44"/><path d="M810 102l50-36 50 36z"/></g>
+  <g fill="#e6b84a"><rect x="318" y="106" width="12" height="12"/><rect x="342" y="106" width="12" height="12"/><rect x="840" y="112" width="12" height="12"/><rect x="868" y="112" width="12" height="12"/></g>
+  <path d="M0 170V130c140-30 260 10 400-6s240-38 400-14 280 30 400 0v60z" fill="#dcebff"/>
+  <path d="M0 170V150c160-20 300 12 460 0s280-26 440-6 220 14 300 4v22z" style="fill:var(--ground)"/>
+  <path d="M600 20l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#e6b84a"/>
+ </svg>
+</header>
+
+<div class="bar">
+ <label class="toggle"><input type="checkbox" id="spoil"> Peek at what’s already been bought</label>
+ <span class="note" id="status" role="status">Connecting…</span>
+</div>
+
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer>Made with ❄️ and lots of holiday cheer.</footer>
+
+<dialog id="dlg">
+ <form id="form" method="dialog">
+  <h3 id="dlgTitle">Mark as bought</h3>
+  <p class="desc" style="margin:0">Let Santa’s other helpers know this one’s taken, so nobody wraps it twice.</p>
+  <label>Date purchased<input type="date" id="fDate" required></label>
+  <label>Your email<input type="email" id="fEmail" required placeholder="you@example.com" autocomplete="email"></label>
+  <p class="err" id="fErr"></p>
+  <div class="actions">
+   <button type="button" class="btn" id="cancel">Cancel</button>
+   <button type="submit" class="btn primary" id="save">Mark as bought</button>
+  </div>
+ </form>
+</dialog>
+
+<script>
+// Decorations: snowfall, a twinkling string of lights, and the Christmas countdown.
+{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){
+  const snow=document.getElementById('snow');
+  for(let k=0;k<60;k++){
+   const f=document.createElement('i'),s=2+Math.random()*5;
+   f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.55};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(8+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s`;
+   snow.appendChild(f);
+  }
+ }
+ const L=document.getElementById('lights'),cols=['#4b8bf0','#e6b84a','#9fd0ff','#ffffff','#1f5fc9','#d33a4a','#7fe0ff'];
+ let svg='<path d="M0 8 Q 50 34 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b1f45" stroke-width="2.5"/>';
+ for(let k=0;k<24;k++){
+  const x=25+k*50,y=k%2?10:28,c=cols[k%cols.length];
+  svg+=`<g transform="translate(${x} ${y})"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2a3a55"/><ellipse class="bulb" cx="0" cy="12" rx="6" ry="10" fill="${c}" style="animation-delay:${(k%5)*.45}s;filter:drop-shadow(0 0 6px ${c})"/></g>`;
+ }
+ L.innerHTML=svg;
+ const now=new Date(),xmas=new Date(now.getFullYear(),11,25);
+ const days=Math.ceil((xmas-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ if(days>=0){
+  document.getElementById('count').hidden=false;
+  document.getElementById('days').textContent=days===0?'🎄':days;
+  document.getElementById('daysLabel').innerHTML=days===0?'Merry<br>Christmas!':(days===1?'day until<br>Christmas!':'days until<br>Christmas!');
+ }
+}
+</script>
+<script>
+window.WISHLIST={
+ list:'smb',
+ stamp:'WRAPPED!',
+ markLabel:'Mark as bought',
+ empty:`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="44" y="62" width="112" height="84" rx="8" fill="#2f6fd6"/><rect x="36" y="46" width="128" height="26" rx="6" fill="#4b8bf0"/><rect x="92" y="46" width="16" height="100" fill="#e8eef9"/><path d="M100 46c-18-30-48-20-34-4 6 7 22 6 34 4zM100 46c18-30 48-20 34-4-6 7-22 6-34 4z" fill="#e8eef9" stroke="#c9d6ee" stroke-width="2"/></svg>
+  <h2>Santa’s elves are still writing this list…</h2><p>Check back soon. The gifts are on their way to this page!</p>`,
+// The gift list. Each id must be unique, lowercase letters/digits/dashes, and
+// must not change once someone has marked the item purchased.
+// art can be any drawing in assets/wishlist.js; "gift" and "ornament" suit this page.
+ items:[
+ ]
+};
+</script>
+<script src="../assets/wishlist.js"></script>
+</body>
+</html>

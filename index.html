@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holiday Wish List</title>
+<title>BJB's Wish List</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800;112,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ h1{font-size:clamp(40px,7vw,72px);font-weight:900;margin:16px 0 12px}
 .sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .hint{font-size:13px;color:var(--muted)}
 .actions{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
-.btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:none;color:var(--ink);padding:0 14px}
+.btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:none;color:var(--ink);padding:0 14px;white-space:nowrap}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
 .btn:focus-visible,.sw:focus-visible,input:focus-visible{outline:3px solid #2f8de4;outline-offset:2px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
@@ -75,7 +75,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 40px}
  </svg>
  <div class="in">
   <span class="tag">Ski season edition</span>
-  <h1>Holiday Wish List</h1>
+  <h1>BJB’s Wish List</h1>
   <p class="lede">Gear for the slopes, the lodge and everything in between. Every clothing link opens on <strong>size Small</strong>, the right size.</p>
   <div class="stats" id="stats"></div>
  </div>
@@ -104,23 +104,11 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 40px}
 </dialog>
 
 <script>
-// ▼▼ Paste your Apps Script web app URL here (ends in /exec). See README.md. ▼▼
-const API_URL = 'https://script.google.com/macros/s/AKfycbwgRU-Hcj4U3UV3BP7F3wIm73n1PDPujYWUqjCkgxTBuCBT9pXnrf11FZoVUxPxlt697w/exec';
-// ▲▲ ------------------------------------------------------------------------------ ▲▲
-{
-const POLL_MS = 30000;
-const ART={
- airpods:`<svg viewBox="0 0 200 160"><path d="M46 92V70a54 54 0 01108 0v22" fill="none" stroke="#e7dccb" stroke-width="12" stroke-linecap="round"/><path d="M54 66a46 46 0 0192 0" fill="none" stroke="#c9bba5" stroke-width="3"/><rect x="26" y="84" width="40" height="58" rx="18" fill="#efe6d6"/><rect x="134" y="84" width="40" height="58" rx="18" fill="#efe6d6"/><rect x="58" y="92" width="12" height="42" rx="6" fill="#d2c4ad"/><rect x="130" y="92" width="12" height="42" rx="6" fill="#d2c4ad"/></svg>`,
- hoody:`<svg viewBox="0 0 200 160"><path d="M72 30c4-16 52-16 56 0l38 16 18 64-20 6-14-36v70H50V80l-14 36-20-6 18-64z" fill="#1b2026"/><path d="M78 30c0 22 44 22 44 0" fill="#2a3139"/><path d="M100 46v100" stroke="#7d8894" stroke-width="3"/><path d="M66 112h26M108 112h26" stroke="#3a434d" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="72" r="6" fill="#7d8894"/></svg>`,
- camera:`<svg viewBox="0 0 200 160"><rect x="76" y="20" width="48" height="122" rx="14" fill="#1d1f22"/><circle cx="100" cy="52" r="20" fill="#3b4148"/><circle cx="100" cy="52" r="12" fill="#5f88b6"/><circle cx="95" cy="47" r="4" fill="#cfe3f5"/><rect x="86" y="84" width="28" height="34" rx="5" fill="#3a4a5c"/><rect x="92" y="126" width="16" height="6" rx="3" fill="#d92b2b"/></svg>`,
- pants:`<svg viewBox="0 0 200 160"><path d="M62 16h76l6 128h-30l-14-92-14 92H56z" fill="#22344d"/><path d="M62 16h76v14H62z" fill="#31476a"/><path d="M96 22l-4 14M104 22l4 14" stroke="#fff" stroke-width="2"/><path d="M70 70l8 6M126 64l-6 8M74 110l7 4M124 104l-7 6" stroke="#e9eef5" stroke-width="3" stroke-linecap="round"/></svg>`,
- blanket:`<svg viewBox="0 0 200 160"><path d="M60 40c20-14 60-14 80 0" fill="none" stroke="#f29c52" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M70 26c15-9 45-9 60 0" fill="none" stroke="#f29c52" stroke-width="4" stroke-linecap="round" opacity=".35"/><rect x="30" y="58" width="140" height="70" rx="16" fill="#8fbfb4"/><path d="M30 84h140M30 104h140" stroke="#6fa79a" stroke-width="3"/><rect x="30" y="58" width="140" height="18" rx="9" fill="#a7cfc5"/><path d="M58 64v58M86 64v58M114 64v58M142 64v58" stroke="#7fb3a7" stroke-width="2" stroke-dasharray="4 5"/><path d="M170 112c14 0 14 22 2 26" fill="none" stroke="#2b3a4a" stroke-width="3"/><rect x="164" y="134" width="16" height="10" rx="3" fill="#2b3a4a"/><circle cx="156" cy="118" r="5" fill="#d92b2b"/></svg>`,
- insoles:`<svg viewBox="0 0 200 160"><g transform="rotate(-12 70 80)"><path d="M70 18c20 0 30 16 30 34 0 16-8 24-8 40 0 22 6 34-22 46-26-10-22-26-22-46 0-18-8-28-8-44 0-18 10-30 30-30z" fill="#1f2a36"/><path d="M70 30c13 0 20 11 20 24 0 12-6 18-6 32" fill="none" stroke="#d4a72c" stroke-width="5" stroke-linecap="round"/><path d="M58 104c4 14 20 16 24 0" fill="none" stroke="#4a5a6c" stroke-width="3"/></g><g transform="rotate(12 130 80)"><path d="M130 18c-20 0-30 16-30 34 0 16 8 24 8 40 0 22-6 34 22 46 26-10 22-26 22-46 0-18 8-28 8-44 0-18-10-30-30-30z" fill="#1f2a36"/><path d="M130 30c-13 0-20 11-20 24 0 12 6 18 6 32" fill="none" stroke="#d4a72c" stroke-width="5" stroke-linecap="round"/><path d="M142 104c-4 14-20 16-24 0" fill="none" stroke="#4a5a6c" stroke-width="3"/></g></svg>`,
- hoodie2:`<svg viewBox="0 0 200 160"><path d="M72 30c4-16 52-16 56 0l38 16 18 64-20 6-14-36v70H50V80l-14 36-20-6 18-64z" fill="#2c4466"/><path d="M78 30c0 22 44 22 44 0" fill="#3b5780"/><path d="M92 50v18M108 50v18" stroke="#e9eef5" stroke-width="3" stroke-linecap="round"/><path d="M70 104h60v24H70z" fill="#3b5780" rx="6"/><path d="M84 88l8 6M116 84l-6 8" stroke="#e9eef5" stroke-width="3" stroke-linecap="round"/></svg>`
-};
-// The one and only gift list. Each id must be unique, lowercase letters/digits/dashes, and
+window.WISHLIST={
+ list:'bjb',
+// The gift list. Each id must be unique, lowercase letters/digits/dashes, and
 // must not change once someone has marked the item purchased.
-const ITEMS=[
+ items:[
  {id:'airpods-max-2',art:'airpods',store:'Amazon',name:'Apple AirPods Max 2 — Starlight',price:null,retail:549,
   desc:'Over-ear noise cancelling with the H2 chip. Perfect for the long drive to the mountain.',
   url:'https://www.amazon.com/dp/B0H829HV4Z',hint:'Price varies on Amazon. New retail is $549.'},
@@ -146,119 +134,9 @@ const ITEMS=[
   desc:'Carbon-fiber performance insoles for more spring, better support and less fatigue on long days.',
   url:'https://www.amazon.com/dp/B0FHM1BT5Y',
   hint:'Price varies on Amazon. VKTRY insoles are sized by shoe size and body weight, so check the options on the page.'}
-];
-const pick={};ITEMS.forEach(i=>{if(i.colors)pick[i.id]=0});
-let bought={},spoil=false,online=false,current=null,busy=false;
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
-const fmtDate=d=>{const t=new Date(d+'T12:00:00');return isNaN(t)?esc(d):t.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
-const link=i=>i.colors?`${i.base}?variant=${i.colors[pick[i.id]][2]}`:i.url;
-const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
-// Undo tokens are kept per browser: only the device that marked an item can undo it.
-const tokens=(()=>{try{return JSON.parse(store.get('wl-tokens')||'{}')||{}}catch(_){return{}}})();
-const saveTokens=()=>store.set('wl-tokens',JSON.stringify(tokens));
-spoil=store.get('wl-spoil')==='1';
-$('#spoil').checked=spoil;
-
-function render(){
- const total=ITEMS.reduce((s,i)=>s+(i.price??i.retail??0),0);
- const nb=ITEMS.filter(i=>bought[i.id]).length;
- $('#stats').innerHTML=`<span><b>${ITEMS.length}</b>gifts</span><span><b>about ${money(Math.round(total))}</b>total</span>`+(spoil?`<span><b>${nb} of ${ITEMS.length}</b>bought</span>`:'');
- $('#grid').innerHTML=ITEMS.map(i=>{
-  const b=spoil&&bought[i.id];
-  const price=i.price!=null?`${money(i.price)}${i.was?`<s>${money(i.was)}</s>`:''}`:`<span style="font-size:15px">Price varies</span>`;
-  const sw=i.colors?`<div class="swatches"><span>Color:</span>${i.colors.map((c,k)=>`<button class="sw" data-sw="${i.id}" data-k="${k}" aria-pressed="${pick[i.id]===k}"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>`:(i.colorsNote?`<div class="hint">${i.colorsNote}</div>`:'');
-  const status=b?`<div class="bought"><span>✓ Bought ${fmtDate(b.date)} by ${esc(b.email)}</span>${tokens[i.id]&&online?`<button class="link" data-undo="${i.id}">Undo</button>`:''}</div>`:'';
-  return `<article class="card"><div class="art"><span class="store">${i.store}</span>${i.size?`<span class="size">${i.size}</span>`:''}${ART[i.art]}${b?'<span class="stamp">PURCHASED</span>':''}</div>
-  <div class="body"><div class="row"><h2>${i.name}</h2><span class="price">${price}</span></div>
-  <p class="desc">${i.desc}</p>${sw}${i.hint?`<div class="hint">${i.hint}</div>`:''}${status}
-  <div class="actions"><a class="btn" href="${link(i)}" target="_blank" rel="noopener">View at ${i.store} ↗</a>
-  ${b?'':`<button class="btn primary" data-mark="${i.id}" ${online?'':'disabled'}>Mark purchased</button>`}</div></div></article>`}).join('');
-}
-
-async function api(body){
- const opts=body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{};
- const url=body?API_URL:API_URL+(API_URL.includes('?')?'&':'?')+'t='+Date.now();
- const res=await fetch(url,{...opts,redirect:'follow'});
- if(!res.ok)throw new Error('http_'+res.status);
- return res.json();
-}
-
-async function load(){
- if(busy)return;
- try{
-  const r=await api();
-  if(!r.ok)throw new Error(r.error||'error');
-  bought=r.purchases||{};
-  // Forget undo tokens for items that are no longer marked (e.g. owner cleared the row).
-  let changed=false;for(const id in tokens)if(!bought[id]){delete tokens[id];changed=true}
-  if(changed)saveTokens();
-  online=true;$('#status').textContent='Up to date — purchases refresh every 30 seconds.';
- }catch(_){
-  online=false;$('#status').textContent='Purchase status can’t be reached right now. Try again in a minute.';
- }
- render();
-}
-
-$('#spoil').addEventListener('change',e=>{spoil=e.target.checked;store.set('wl-spoil',spoil?'1':'0');render()});
-$('#grid').addEventListener('click',async e=>{
- const s=e.target.closest('[data-sw]');if(s){pick[s.dataset.sw]=+s.dataset.k;render();return}
- const m=e.target.closest('[data-mark]');if(m){openDlg(m.dataset.mark);return}
- const u=e.target.closest('[data-undo]');
- if(u){
-  const id=u.dataset.undo;u.disabled=true;busy=true;
-  try{
-   const r=await api({action:'undo',id,token:tokens[id]});
-   if(!r.ok)throw new Error(r.error);
-   delete bought[id];delete tokens[id];saveTokens();
-  }catch(_){$('#status').textContent='Couldn’t undo — try again.'}
-  finally{busy=false;render()}
- }
-});
-function openDlg(id){
- current=ITEMS.find(i=>i.id===id);
- $('#dlgTitle').textContent='Mark purchased: '+current.name;
- $('#fDate').value=new Date().toLocaleDateString('en-CA');$('#fErr').textContent='';
- $('#fEmail').value=store.get('wl-email')||'';
- $('#dlg').showModal();
-}
-$('#cancel').addEventListener('click',()=>$('#dlg').close());
-$('#form').addEventListener('submit',async e=>{
- e.preventDefault();
- const date=$('#fDate').value,email=$('#fEmail').value.trim();
- if(!date||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('#fErr').textContent='Add a date and a valid email.';return}
- $('#save').disabled=true;busy=true;
- try{
-  const r=await api({action:'mark',id:current.id,item:current.name,date,email});
-  if(!r.ok){
-   if(r.error==='already_purchased'){
-    $('#fErr').textContent='Someone already marked this one as bought. Please pick another gift!';
-    busy=false;await load();return;
-   }
-   $('#fErr').textContent=r.error==='busy'?'Lots of activity right now — please try again.':'Couldn’t save — please check the date and email.';
-   return;
-  }
-  tokens[current.id]=r.token;saveTokens();store.set('wl-email',email);
-  const [a,b]=email.split('@');
-  bought[current.id]={date,email:a.slice(0,2)+'•••@'+b,item:current.name};
-  $('#dlg').close();
-  if(!spoil){spoil=true;$('#spoil').checked=true;store.set('wl-spoil','1')}
-  render();
- }catch(_){
-  $('#fErr').textContent='Couldn’t save — please try again.';
- }finally{$('#save').disabled=false;busy=false}
-});
-
-render();
-if(!API_URL){
- $('#status').textContent='Purchase tracking isn’t set up yet (API_URL is empty).';
-}else{
- load();
- setInterval(()=>{if(!document.hidden)load()},POLL_MS);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
-}
-}
+]
+};
 </script>
+<script src="assets/wishlist.js"></script>
 </body>
 </html>

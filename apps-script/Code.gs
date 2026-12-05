@@ -3,27 +3,38 @@
  *
  * Paste this file into a Google Sheet's Apps Script editor (Extensions → Apps Script)
  * and deploy it as a web app: Execute as "Me", Who has access "Anyone".
- * Purchases are stored in a "Purchases" tab of the Sheet the script is bound to.
+ * One deployment serves every list. Each list's purchases live in its own tab (see LISTS).
  *
- * GET  → { ok, purchases: { <itemId>: { date, email (masked), item } } }
+ * GET  ?list=<list> → { ok, purchases: { <itemId>: { date, email (masked), item } } }
  * POST (body is JSON sent as text/plain so browsers skip the CORS preflight)
- *   { action: "mark", id, item, date, email } → { ok, token } (token lets that browser undo)
- *   { action: "undo", id, token }         → { ok }
+ *   { list, action: "mark", id, item, date, email } → { ok, token } (token lets that browser undo)
+ *   { list, action: "undo", id, token }             → { ok }
+ * A missing list means "bjb", so pages published before lists existed keep working.
  */
 
-// The gift list lives only in index.html. This script accepts any well-formed item id,
+// Gift lists live only in each list's page. This script accepts any well-formed item id,
 // so adding or removing gifts never requires redeploying it.
 var ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 var MAX_ROWS = 300; // guard against someone filling the Sheet with junk
 
-var SHEET_NAME = 'Purchases';
+// Each list and the Sheet tab that stores its purchases. Add a line here for a new list.
+var LISTS = {
+  bjb: 'Purchases',
+  smb: 'SMB Purchases'
+};
 var HEADERS = ['Item ID', 'Item', 'Date purchased', 'Email', 'Marked at', 'Undo token'];
 
-function getSheet_() {
+function listName_(list) {
+  var name = String(list || 'bjb');
+  return Object.prototype.hasOwnProperty.call(LISTS, name) ? name : null;
+}
+
+function getSheet_(list) {
+  var tab = LISTS[list];
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName(SHEET_NAME);
+  var sheet = ss.getSheetByName(tab);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    sheet = ss.insertSheet(tab);
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
   }
@@ -57,9 +68,11 @@ function json_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet() {
+function doGet(e) {
+  var list = listName_(e && e.parameter && e.parameter.list);
+  if (!list) return json_({ ok: false, error: 'unknown_list' });
   var purchases = {};
-  readRows_(getSheet_()).forEach(function (r) {
+  readRows_(getSheet_(list)).forEach(function (r) {
     var id = String(r.v[0]);
     if (!ID_RE.test(id) || purchases[id]) return;
     purchases[id] = { date: formatDate_(r.v[2]), email: maskEmail_(r.v[3]), item: String(r.v[1]) };
@@ -74,13 +87,15 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: 'bad_request' });
   }
+  var list = listName_(body.list);
+  if (!list) return json_({ ok: false, error: 'unknown_list' });
   var id = String(body.id || '');
   if (!ID_RE.test(id)) return json_({ ok: false, error: 'bad_item' });
 
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return json_({ ok: false, error: 'busy' });
   try {
-    var sheet = getSheet_();
+    var sheet = getSheet_(list);
     var rows = readRows_(sheet);
     var existing = rows.filter(function (r) { return String(r.v[0]) === id; })[0];
 
