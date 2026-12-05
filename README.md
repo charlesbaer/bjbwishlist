@@ -43,7 +43,7 @@ Browser ──GET (every 30s)──▶ Apps Script web app ──▶ Google Shee
 > If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → Version: New version**.
 > That keeps the same URL. A *new deployment* gets a new URL.
 
-## 2. Point the page at it
+## 2. Point the pages at it
 
 In [`assets/wishlist.js`](assets/wishlist.js), set:
 
@@ -56,9 +56,9 @@ const API_URL = 'https://script.google.com/macros/s/XXXX/exec';
 This repo is public, so Pages is free.
 
 1. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-2. Merge to `main`. The workflow `.github/workflows/pages.yml` publishes only
-   `index.html`. You can also run it by hand from the **Actions** tab.
-3. The site appears at `https://charlesbaer.github.io/bjbwishlist/`.
+2. Merge to `main`. The workflow `.github/workflows/pages.yml` publishes the pages
+   and `assets/`, but not the Apps Script source. You can also run it by hand from the **Actions** tab.
+3. The lists appear at `https://charlesbaer.github.io/bjbwishlist/` and `…/bjbwishlist/smb/`.
 
 ## Adding or changing gifts
 
